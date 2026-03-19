@@ -14,3 +14,163 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary List all products
+ */
+export const ListProductsResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  description: zod.string().optional(),
+  price: zod.number(),
+  imageUrl: zod.string().optional(),
+  category: zod.string().optional(),
+  inStock: zod.boolean(),
+  createdAt: zod.date().optional(),
+});
+export const ListProductsResponse = zod.array(ListProductsResponseItem);
+
+/**
+ * @summary Create a new product
+ */
+export const CreateProductBody = zod.object({
+  name: zod.string(),
+  description: zod.string().optional(),
+  price: zod.number(),
+  imageUrl: zod.string().optional(),
+  category: zod.string().optional(),
+  inStock: zod.boolean(),
+});
+
+/**
+ * @summary Get a product by ID
+ */
+export const GetProductParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetProductResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  description: zod.string().optional(),
+  price: zod.number(),
+  imageUrl: zod.string().optional(),
+  category: zod.string().optional(),
+  inStock: zod.boolean(),
+  createdAt: zod.date().optional(),
+});
+
+/**
+ * @summary Update a product
+ */
+export const UpdateProductParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateProductBody = zod.object({
+  name: zod.string(),
+  description: zod.string().optional(),
+  price: zod.number(),
+  imageUrl: zod.string().optional(),
+  category: zod.string().optional(),
+  inStock: zod.boolean(),
+});
+
+export const UpdateProductResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  description: zod.string().optional(),
+  price: zod.number(),
+  imageUrl: zod.string().optional(),
+  category: zod.string().optional(),
+  inStock: zod.boolean(),
+  createdAt: zod.date().optional(),
+});
+
+/**
+ * @summary Delete a product
+ */
+export const DeleteProductParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
+ * @summary Get current cart
+ */
+export const GetCartResponseItem = zod.object({
+  id: zod.number(),
+  productId: zod.number(),
+  quantity: zod.number(),
+  product: zod
+    .object({
+      id: zod.number(),
+      name: zod.string(),
+      description: zod.string().optional(),
+      price: zod.number(),
+      imageUrl: zod.string().optional(),
+      category: zod.string().optional(),
+      inStock: zod.boolean(),
+      createdAt: zod.date().optional(),
+    })
+    .optional(),
+});
+export const GetCartResponse = zod.array(GetCartResponseItem);
+
+/**
+ * @summary Add item to cart
+ */
+export const AddToCartBody = zod.object({
+  productId: zod.number(),
+  quantity: zod.number(),
+});
+
+/**
+ * @summary Remove item from cart
+ */
+export const RemoveFromCartParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
+ * @summary Place an order from cart
+ */
+export const PlaceOrderBody = zod.object({
+  customerName: zod.string(),
+  customerPhone: zod.string(),
+  customerAddress: zod.string().optional(),
+});
+
+/**
+ * @summary List all orders (admin)
+ */
+export const ListOrdersResponseItem = zod.object({
+  id: zod.number(),
+  customerName: zod.string(),
+  customerPhone: zod.string(),
+  customerAddress: zod.string().optional(),
+  items: zod
+    .array(
+      zod.object({
+        id: zod.number(),
+        productId: zod.number(),
+        quantity: zod.number(),
+        product: zod
+          .object({
+            id: zod.number(),
+            name: zod.string(),
+            description: zod.string().optional(),
+            price: zod.number(),
+            imageUrl: zod.string().optional(),
+            category: zod.string().optional(),
+            inStock: zod.boolean(),
+            createdAt: zod.date().optional(),
+          })
+          .optional(),
+      }),
+    )
+    .optional(),
+  total: zod.number(),
+  status: zod.string(),
+  createdAt: zod.date().optional(),
+});
+export const ListOrdersResponse = zod.array(ListOrdersResponseItem);

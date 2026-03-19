@@ -1,0 +1,16 @@
+packages:
+  "framer-motion": "For beautiful page transitions and scroll animations"
+  "react-hook-form": "For robust form state management"
+  "@hookform/resolvers": "For Zod schema validation in forms"
+
+images:
+  - path: "artifacts/pure-nature-store/public/images/hero-toddler.png"
+    description: "A cute 2-year-old toddler happily drinking from a colorful juice bottle, soft natural lighting, warm and inviting background with green leaves and fresh fruits (oranges, apples, strawberries), photorealistic, warm tones, healthy lifestyle, child nutrition"
+    aspect_ratio: "16:9"
+  - path: "artifacts/pure-nature-store/public/images/pattern-bg.png"
+    description: "Subtle organic leaves and natural elements pattern, very low opacity, light cream background, seamless texture"
+    aspect_ratio: "16:9"
+
+notes:
+  - App is in Arabic (RTL)
+  - Uses @workspace/api-client-react for all data fetching

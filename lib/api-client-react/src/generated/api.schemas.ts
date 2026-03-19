@@ -8,3 +8,52 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface Product {
+  id: number;
+  name: string;
+  description?: string;
+  price: number;
+  imageUrl?: string;
+  category?: string;
+  inStock: boolean;
+  createdAt?: string;
+}
+
+export interface CreateProductInput {
+  name: string;
+  description?: string;
+  price: number;
+  imageUrl?: string;
+  category?: string;
+  inStock: boolean;
+}
+
+export interface CartItem {
+  id: number;
+  productId: number;
+  quantity: number;
+  product?: Product;
+}
+
+export interface AddToCartInput {
+  productId: number;
+  quantity: number;
+}
+
+export interface Order {
+  id: number;
+  customerName: string;
+  customerPhone: string;
+  customerAddress?: string;
+  items?: CartItem[];
+  total: number;
+  status: string;
+  createdAt?: string;
+}
+
+export interface PlaceOrderInput {
+  customerName: string;
+  customerPhone: string;
+  customerAddress?: string;
+}

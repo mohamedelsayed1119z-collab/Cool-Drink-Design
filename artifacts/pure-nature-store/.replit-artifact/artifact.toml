@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "PureNature Store"
+version = "1.0.0"
+id = "artifacts/pure-nature-store"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25656
+
+[services.development]
+run = "pnpm --filter @workspace/pure-nature-store run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/pure-nature-store", "run", "build" ]
+publicDir = "artifacts/pure-nature-store/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25656"
+BASE_PATH = "/"
